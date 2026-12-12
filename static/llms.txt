@@ -63,8 +63,7 @@ Notes for coding agents:
 
 ## Validating purchases with Iaptic
 
-- [Capacitor: instructions for AI coding agents](https://www.iaptic.com/documentation/capacitor/agent-snippet.md): A ready-to-paste `AGENTS.md` block: install, init, validation and a minimal subscription flow.
-- [Usage with Capacitor & Cordova](https://www.iaptic.com/documentation/setup/capacitor.md): Wiring the plugin to Iaptic (validator URL, App Store discount eligibility, webhooks).
-- [Capacitor & Cordova plugin page](https://www.iaptic.com/documentation/capacitor.md): The Iaptic side of this plugin.
-- [Receipt Validation API](https://www.iaptic.com/documentation/validation-api.md): The validation request and response format, if you run your own validator.
-- [Application Username](https://www.iaptic.com/documentation/application-username.md): Linking purchases to your own user IDs.
+- [Usage with Capacitor & Cordova](https://www.iaptic.com/documentation/setup/capacitor): Wiring the plugin to Iaptic (validator URL, App Store discount eligibility, webhooks).
+- [Capacitor & Cordova plugin page](https://www.iaptic.com/documentation/capacitor): The Iaptic side of this plugin.
+- [Receipt Validation API](https://www.iaptic.com/documentation/validation-api): The validation request and response format, if you run your own validator.
+- [Application Username](https://www.iaptic.com/documentation/application-username): Linking purchases to your own user IDs.
