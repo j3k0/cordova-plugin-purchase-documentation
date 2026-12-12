@@ -63,10 +63,13 @@ Both `deploy.sh` and `deploy/` are **gitignored** — `deploy/` is its own
 separate private repo, so deploy changes commit there, not in this repo.
 Infra notes (server, quirks) live in that repo's `DEPLOY-NOTES.md`.
 
-`static/llms.txt` links a few iaptic.com pages with their `.md` (Markdown export) URLs. Those
-routes only exist once the `j3k0/billing` release that ships them is live (FOV-2421, plus the
-Capacitor agent-snippet page). Until then they answer with the site's soft-404 page and HTTP 200,
-so **deploy this site after that billing release**, or drop the `.md` suffixes first.
+`static/llms.txt` links a few iaptic.com pages **without** the `.md` (Markdown export) suffix, and has
+no line for the Capacitor agent-snippet page, because those routes weren't live when it was deployed
+(FOV-2762, decision d, 2026-12-12). Once the `j3k0/billing` release that ships them is live (FOV-2421
+and `documentation/capacitor/agent-snippet`), check that `https://www.iaptic.com/documentation/capacitor/agent-snippet.md`
+returns Markdown rather than the soft-404 page (HTTP 200, "Page Not Found"), then restore the `.md`
+suffixes, re-add the agent-snippet line, and put the snippet link back in `docs/setup/setup-capacitor.md`
+("Using an AI coding agent"). Redeploy.
 
 ## Versioning
 
