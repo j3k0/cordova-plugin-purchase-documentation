@@ -122,7 +122,7 @@ store.register([
 
 Registered, the renewal is validated (`transaction.verify()`) and finished (`transaction.finish()`) like any other, so your validator receives it and the app gets the new expiry date. The product doesn't appear in `store.products` (Google Play didn't return it), so don't rely on it for your catalog UI.
 
-If a product isn't registered, the plugin can't build the validation request. It logs a warning and fires `unverified` with `VERIFICATION_FAILED` and `transient: true`, and keeps doing so until you register it. See [Troubleshooting](../doc/troubleshooting.md). The plugin only does this from the release after v13.20.1; older versions did nothing at all, so the app kept the old expiry date.
+If a product isn't registered, the plugin can't build the validation request. It logs a warning and fires `unverified` with `VERIFICATION_FAILED` and `transient: true`, and keeps doing so until you register it. See [Troubleshooting](../doc/troubleshooting.md). The plugin only does this from v13.21.0; older versions did nothing at all, so the app kept the old expiry date.
 
 ## Migration Notes
 
