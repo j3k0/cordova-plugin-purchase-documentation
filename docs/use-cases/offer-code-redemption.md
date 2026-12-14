@@ -22,14 +22,14 @@ Offer codes predate the result-based sheet, so two things have separate floors: 
 | Fire-and-forget sheet: opens, reports nothing | every version that has a sheet at all |
 | Platform with no sheet | Google Play, Braintree, iaptic-js, test platform |
 
-On a 27+ device, outcomes are reported only when all of these hold:
+On a 27+ device, outcomes are reported only when the app was built with **Xcode 27** (iOS 27 SDK) — an older Xcode compiles the old sheet only — **and** your setup is one of:
 
-- the app was built with **Xcode 27** (iOS 27 SDK) — an older Xcode compiles the old sheet only;
 - **Capacitor**: nothing else to install, the result-based sheet is included;
-- **Cordova with the StoreKit 2 extension**: `cordova-plugin-purchase-storekit2` **1.2.0 or later**. With an older extension, `store.redeemCode()` still opens the sheet, the pre-27 way;
-- **Cordova with the StoreKit 1 bridge** (no extension): always the pre-27 sheet.
+- **Cordova with the StoreKit 2 extension**: `cordova-plugin-purchase-storekit2` **1.2.0 or later**. With an older extension, `store.redeemCode()` still opens the sheet, the pre-27 way.
 
-When one of them is missing, the call behaves as described in [Before iOS 27](#before-ios-27), whatever the OS version.
+**Cordova with the StoreKit 1 bridge** (no extension) always gets the pre-27 sheet.
+
+When a condition isn't met, the call behaves as described in [Before iOS 27](#before-ios-27), whatever the OS version.
 
 The native call the plugin wraps on 27+ is `AppStore.presentOfferCodeRedeemSheet(from:options:)`, verified in the Xcode 27.2 SDK headers (iOS 27.0+, macOS 27.0+, unavailable on tvOS and watchOS). Below 27 it falls back to the sheets Apple deprecated in 27.0 — `presentOfferCodeRedeemSheet(in: UIWindowScene)` on iOS 16+ through the StoreKit 2 extension, `presentOfferCodeRedeemSheet(from: NSViewController)` on macOS 15+, or `SKPaymentQueue.presentCodeRedemptionSheet()` (iOS 14+, deprecated since iOS 18) on the StoreKit 1 bridge. Which one runs depends on the installed bridge, not on your code.
 
