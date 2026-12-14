@@ -18,9 +18,18 @@ Offer codes predate the result-based sheet, so two things have separate floors: 
 
 | What | Where |
 |---|---|
-| Result-based sheet: transaction, cancel, error | iOS / iPadOS / macCatalyst / visionOS 27+, macOS 27+ |
+| Result-based sheet: transaction, cancel, error | iOS / iPadOS / macCatalyst / visionOS 27+, macOS 27+ — see the build requirements below |
 | Fire-and-forget sheet: opens, reports nothing | every version that has a sheet at all |
 | Platform with no sheet | Google Play, Braintree, iaptic-js, test platform |
+
+On a 27+ device, outcomes are reported only when all of these hold:
+
+- the app was built with **Xcode 27** (iOS 27 SDK) — an older Xcode compiles the old sheet only;
+- **Capacitor**: nothing else to install, the result-based sheet is included;
+- **Cordova with the StoreKit 2 extension**: `cordova-plugin-purchase-storekit2` **1.2.0 or later**. With an older extension, `store.redeemCode()` still opens the sheet, the pre-27 way;
+- **Cordova with the StoreKit 1 bridge** (no extension): always the pre-27 sheet.
+
+When one of them is missing, the call behaves as described in [Before iOS 27](#before-ios-27), whatever the OS version.
 
 The native call the plugin wraps on 27+ is `AppStore.presentOfferCodeRedeemSheet(from:options:)`, verified in the Xcode 27.2 SDK headers (iOS 27.0+, macOS 27.0+, unavailable on tvOS and watchOS). Below 27 it falls back to the sheets Apple deprecated in 27.0 — `presentOfferCodeRedeemSheet(in: UIWindowScene)` on iOS 16+ through the StoreKit 2 extension, `presentOfferCodeRedeemSheet(from: NSViewController)` on macOS 15+, or `SKPaymentQueue.presentCodeRedemptionSheet()` (iOS 14+, deprecated since iOS 18) on the StoreKit 1 bridge. Which one runs depends on the installed bridge, not on your code.
 
@@ -99,7 +108,7 @@ Redemption reuses the plugin's existing error codes — no new codes were introd
 
 ## Before iOS 27
 
-Below iOS 27 the plugin shows an older, deprecated redemption sheet, which returns nothing:
+Below iOS 27 — or on iOS 27+ without the [build requirements](#availability) (Xcode 27, and `cordova-plugin-purchase-storekit2` 1.2.0+ on Cordova) — the plugin shows an older, deprecated redemption sheet, which returns nothing:
 
 - the sheet closes and that is all you learn — **no cancel event, no error**;
 - a successful redemption still reaches your app, through the usual transaction / purchase events, exactly as on iOS 27+.
@@ -128,7 +137,7 @@ await store.redeemCode();
 Redemption is a client-side flow. The transaction Apple produces is an ordinary purchase, and the rest of the stack already handles it:
 
 - **Receipt validation** — same `verified` / `receiptUpdated` flow, no new field.
-- **StoreKit 2 extension** (`cordova-plugin-purchase-storekit2`) — no change needed, it validates the redemption's `jwsRepresentation` like any other transaction. See [StoreKit 2 Extension](../setup/storekit2.md).
+- **StoreKit 2 extension** (`cordova-plugin-purchase-storekit2`, Cordova only) — update to **1.2.0 or later** to get cancel and error reporting on iOS 27+; an older version still opens the sheet, the pre-27 way. The redeemed transaction itself is handled like any other. See [StoreKit 2 Extension](../setup/storekit2.md).
 - **Server side** — no change. An iaptic-validated redemption is an ordinary `apple-sk2` JWS sent to `/v1/validate`; the offer-code reference lands in `discountId`, and `offerType` is `3`.
 - **Transaction finishing** — same owner as for purchases: your app calls `transaction.finish()`, the plugin never finishes on its own.
 
